@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Returns Lab prioritizes a first retail returns investigation using transparent purchase-row metrics.">
+  <meta name="theme-color" content="#172639">
+  <title>Returns Lab | Retail returns investigation</title>
+  <style><!-- STYLES --></style>
+</head>
+<body>
+  <a class="skip-link" href="#report">Skip to report</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Returns Lab</a>
+      <nav aria-label="Dashboard pages">
+        <a data-page="overview" href="#overview" aria-current="page"><!-- ICON:dashboard -->Overview</a>
+        <a data-page="drivers" href="#drivers"><!-- ICON:bar-chart -->Returns drivers</a>
+        <a data-page="trust" href="#trust"><!-- ICON:shield-check -->Data trust</a>
+      </nav>
+      <span class="masthead-tag">Retail analytics</span>
+    </div>
+  </header>
+
+  <main id="report" class="shell workspace" tabindex="-1">
+    <div class="report-tools">
+      <span class="source-badge">Synthetic data</span>
+      <span class="scope-note" id="period-note">Jan 2020–Sep 15, 2023</span>
+      <label for="year" id="scope-label">Purchase year <select id="year"></select></label>
+    </div>
+    <noscript><p class="panel">Enable JavaScript to explore the dashboard.</p></noscript>
+
+    <section id="overview-page" aria-labelledby="overview-title">
+      <div class="intro">
+        <h1 id="overview-title">Where should the retailer investigate returns first?</h1>
+        <p>Start with recorded return volume. Use coverage and the known-flag rate to check how strong the priority is.</p>
+      </div>
+      <section class="priority" aria-labelledby="priority-title">
+        <div class="priority-copy">
+          <h2 id="priority-title"></h2>
+          <p id="priority-summary"></p>
+          <a class="action-link" href="#drivers">Inspect the shortlist <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="priority-metric"><strong id="priority-count"></strong><span>recorded returns in the first group</span><small id="priority-context"></small></div>
+      </section>
+      <div class="overview-grid">
+        <section class="panel ranking" aria-labelledby="rank-title">
+          <div class="section-head"><h2 id="rank-title"></h2><p id="rank-subtitle"></p></div>
+          <ol id="rank-bars" class="rank-bars"></ol>
+        </section>
+        <section class="panel audit-callout" aria-labelledby="next-title">
+          <div class="section-head"><h2 id="next-title">Audit the leading pair together</h2><p id="next-summary"></p></div>
+          <dl class="tipping-metric"><div><dt>Additional flags needed to overtake</dt><dd id="tipping-count"></dd></div><div><dt>Missing flags in the runner-up</dt><dd id="runner-unknown"></dd></div></dl>
+          <p id="tipping-detail" class="callout-note"></p>
+          <p class="audit-action">Reconcile a sample from both groups against order and refund records. If verified return reasons cluster around a product, test a targeted change.</p>
+        </section>
+      </div>
+      <aside class="grain-note"><strong>One row is one purchase record.</strong> Recorded returns count flag 1. The return rate divides flagged rows by known flags (0 or 1). <a href="#trust">See metric definitions</a></aside>
+    </section>
+
+    <section id="drivers-page" aria-labelledby="drivers-title" hidden>
+      <div class="intro"><h1 id="drivers-title">What puts a group on the shortlist?</h1><p>Compare recorded counts, purchase volume, and coverage before assigning an investigation.</p></div>
+      <section class="panel group-focus" aria-labelledby="group-title">
+        <div class="section-head group-toolbar">
+          <div><h2 id="group-title" tabindex="-1"></h2><p id="group-summary"></p></div>
+          <label for="group-select">Inspect a combination <select id="group-select"></select></label>
+        </div>
+        <div class="group-diagram">
+          <div class="stacked" id="status-bar" role="img"></div>
+          <div class="status-legend" id="status-legend"></div>
+        </div>
+        <dl class="group-metrics" id="group-metrics"></dl>
+      </section>
+      <section class="panel details-panel" aria-labelledby="detail-title">
+        <div class="section-head"><h2 id="detail-title">Recorded returns determine this ranking</h2><p>Choose a combination to inspect its counts. Rates use known flags only.</p></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Category and payment combinations ranked by recorded returns">
+          <table>
+            <thead><tr><th scope="col">Category and payment</th><th scope="col" class="num">Purchase rows</th><th scope="col" class="num">Recorded returns</th><th scope="col" class="num">Known-flag rate</th><th scope="col" class="num">Blank flags</th><th scope="col" class="num">Flagged-row value</th></tr></thead>
+            <tbody id="detail-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="trust-page" aria-labelledby="trust-title" hidden>
+      <div class="intro"><h1 id="trust-title">Can the data support the decision?</h1><p>Full-file audit, including what changed in the analysis and what the sample can establish.</p></div>
+      <section class="panel trust-lead" aria-labelledby="trust-lead-title">
+        <div class="section-head"><h2 id="trust-lead-title"></h2><p id="trust-lead-copy"></p></div>
+        <div class="trust-stats" id="trust-stats"></div>
+      </section>
+      <section class="panel trust-log" aria-labelledby="log-title">
+        <div class="section-head"><h2 id="log-title">What changed in the headline calculations</h2><p>Source values stay in the audit. Each decision below shows its effect.</p></div>
+        <div id="fix-log"></div>
+      </section>
+      <div class="trust-grid">
+        <section class="panel" aria-labelledby="metrics-title">
+          <div class="section-head"><h2 id="metrics-title">Metric definitions</h2><p>Purchase rows are the grain unless a definition says customer ID.</p></div>
+          <dl class="method-list">
+            <div><dt>Recorded return count</dt><dd>Number of purchase rows with <code>Returns = 1</code>.</dd></div>
+            <div><dt>Known-flag return rate</dt><dd>Recorded returns ÷ purchase rows with a return flag of 0 or 1.</dd></div>
+            <div><dt>Missing rate</dt><dd>Blank return flags ÷ all purchase rows in the selected group.</dd></div>
+            <div><dt>Possible all-row rate</dt><dd>Recorded returns ÷ all rows through (recorded returns + blank flags) ÷ all rows. These are bounds under extreme assumptions about missing flags.</dd></div>
+            <div><dt>Flagged-row merchandise value</dt><dd>Sum of unit price × purchased quantity on rows with <code>Returns = 1</code>. Currency is unspecified.</dd></div>
+            <div><dt>Customer churn share</dt><dd>Unique IDs with a consistently positive churn flag ÷ unique IDs with a consistent churn flag.</dd></div>
+          </dl>
+        </section>
+        <section class="panel" aria-labelledby="limits-title">
+          <div class="section-head"><h2 id="limits-title">What this data can’t tell us</h2></div>
+          <ul class="limits">
+            <li>Payment method and category describe the purchase. Establishing a cause takes verified return reasons and a design that tests the proposed change.</li>
+            <li>No order key, SKU, return date, quantity returned, refund amount, or currency. The flagged-row value measures the purchased items on those rows.</li>
+            <li>No session or device data. Behavior here means purchase records. The churn flag has no observation window for forecasting.</li>
+            <li>The data is synthetic, and 2023 ends on September 15. Findings describe this sample.</li>
+          </ul>
+          <p class="methods-links">Methods and context
+            <a href="https://www.gao.gov/products/gao-20-283g">GAO data reliability</a>
+            <a href="https://www.gov.uk/guidance/the-aqua-book#analysis">The AQuA Book</a>
+            <a href="https://effectivehealthcare.ahrq.gov/sites/default/files/pdf/missing-data-registries-guide-3rd-ed-addendum-white-paper.pdf">Missing-outcome sensitivity</a>
+            <a href="https://developers.google.com/analytics/devguides/collection/ga4/ecommerce#make_a_purchase_or_issue_a_refund">Refund event requirements</a>
+          </p>
+        </section>
+      </div>
+    </section>
+    <footer>
+      <p>Independent portfolio project using the <a href="https://www.kaggle.com/datasets/shriyashjagtap/e-commerce-customer-for-behavior-analysis?select=ecommerce_customer_data_custom_ratios.csv">Kaggle custom-ratios dataset</a> and its <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Original contents © their authors.</p>
+      <p><a href="https://iconsaga.com">Icons by IconSaga</a></p>
+    </footer>
+  </main>
+  <script id="data" type="application/json"><!-- DATA --></script>
+  <script><!-- SCRIPT --></script>
+</body>
+</html>
