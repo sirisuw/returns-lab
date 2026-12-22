@@ -6,7 +6,7 @@ A retail data quality case study using 250,000 synthetic purchase records. Compa
 
 ## Finding
 
-There are 47,596 unknown return flags. Among known flags, 49.79% are marked returned. Books and Clothing paid for by credit card had only 70 recorded returns between them, making both candidates for a follow-up audit.
+There are 47,596 unknown return flags. Among known flags, 49.79% are marked returned. The Books and Clothing groups paid for by credit card differed by just 70 recorded returns, making both candidates for a follow-up audit.
 
 [Investigation brief](data/returns-lab/README.md) · [Aggregation SQL](data/src/returns-lab/audit.sql) · [Profiling SQL](data/src/returns-lab/profile.sql)
 
@@ -15,7 +15,7 @@ There are 47,596 unknown return flags. Among known flags, 49.79% are marked retu
 Download the source dataset as a ZIP and run the build from the repository root with Python 3.9 or later. Pass the actual path to the downloaded archive.
 
 ```bash
-python data/returns-lab/build.py --archive <path-to-ecommerce-behavior.zip>
+python data/returns-lab/build.py --archive "path/to/ecommerce-behavior.zip"
 ```
 
 Open the generated index.html in the dashboard folder. The build checks model totals against the source data.
